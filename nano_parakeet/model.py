@@ -460,8 +460,8 @@ def tdt_greedy_decode(
 ) -> list:
     """TDT greedy decoding for a single sequence (mirrors NeMo's GreedyTDTInfer).
 
-    When return_timestamps=True returns (tokens, token_frames) where token_frames
-    is a list of (start_frame, end_frame) pairs in encoder-frame units.
+    When return_timestamps=True returns (tokens, token_frames, enc_len)
+    where token_frames is a list of (start_frame, end_frame) pairs in encoder-frame units.
     """
     device = encoder_out.device
     tokens       = []
@@ -508,7 +508,7 @@ def tdt_greedy_decode(
             time_idx = frame_start + 1
 
     if return_timestamps:
-        return tokens, token_frames
+        return tokens, token_frames, enc_len
     return tokens
 
 
